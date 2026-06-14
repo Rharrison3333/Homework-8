@@ -1,0 +1,252 @@
+mkdir supplemental_chapter_8
+cd supplemental_chapter_8
+
+touch problem1.py problem2.py problem3.py problem4.py problem5.py
+def calc_payment(P0, r, k, N):
+    i = r / k
+    n = k * N
+    payment = P0 * (i * (1 + i) ** n) / ((1 + i) ** n - 1)
+    return payment
+
+
+def main():
+    P0 = float(input("Enter amount financed: "))
+    r = float(input("Enter annual interest rate as decimal, example .05: "))
+    k = int(input("Enter number of payments per year: "))
+    N = int(input("Enter number of years: "))
+
+    payment = calc_payment(P0, r, k, N)
+    balance = P0
+    total_payments = k * N
+
+    print()
+    print("Payment  Payment Amount  Interest  Principal  Balance")
+    print("-------------------------------------------------------")
+
+    for num in range(1, total_payments + 1):
+        interest = balance * (r / k)
+        principal = payment - interest
+        balance = balance - principal
+
+        if balance < 0:
+            balance = 0
+
+        print(f"{num:7}  ${payment:13.2f}  ${interest:8.2f}  ${principal:9.2f}  ${balance:8.2f}")
+
+
+main()
+def encipher(message, rows):
+    message = message.upper().replace(" ", "")
+
+    while len(message) % rows != 0:
+        message = message + "X"
+
+    columns = len(message) // rows
+    cipher = ""
+
+    for r in range(rows):
+        for c in range(columns):
+            cipher = cipher + message[c * rows + r]
+
+    return cipher
+
+
+def decipher(cipher, rows):
+    columns = len(cipher) // rows
+    plaintext = ""
+
+    for c in range(columns):
+        for r in range(rows):
+            plaintext = plaintext + cipher[r * columns + c]
+
+    return plaintext
+
+
+def main():
+    message = input("Enter a message: ")
+    rows = int(input("Enter number of rows: "))
+
+    coded = encipher(message, rows)
+    decoded = decipher(coded, rows)
+
+    print("Encoded message:", coded)
+    print("Decoded message:", decoded)
+
+
+main()
+def clean_date(date):
+    digits = ""
+
+    for ch in date:
+        if ch.isdigit():
+            digits = digits + ch
+
+    return digits
+
+
+def encode(message, date):
+    shifts = clean_date(date)
+    result = ""
+    index = 0
+
+    for ch in message.upper():
+        if ch.isalpha():
+            shift = int(shifts[index % len(shifts)])
+            new_letter = chr((ord(ch) - ord("A") + shift) % 26 + ord("A"))
+            result = result + new_letter
+            index = index + 1
+        else:
+            result = result + ch
+
+    return result
+
+
+def decode(message, date):
+    shifts = clean_date(date)
+    result = ""
+    index = 0
+
+    for ch in message.upper():
+        if ch.isalpha():
+            shift = int(shifts[index % len(shifts)])
+            new_letter = chr((ord(ch) - ord("A") - shift) % 26 + ord("A"))
+            result = result + new_letter
+            index = index + 1
+        else:
+            result = result + ch
+
+    return result
+
+
+def main():
+    message = input("Enter a message: ")
+    date = input("Enter date, example 5/3/24: ")
+
+    coded = encode(message, date)
+    decoded = decode(coded, date)
+
+    print("Encoded message:", coded)
+    print("Decoded message:", decoded)
+
+
+main()
+def make_cipher_alphabet(keyword):
+    keyword = keyword.upper()
+    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    cipher = ""
+
+    for ch in keyword:
+        if ch.isalpha() and ch not in cipher:
+            cipher = cipher + ch
+
+    for ch in alphabet:
+        if ch not in cipher:
+            cipher = cipher + ch
+
+    return cipher
+
+
+def encode(message, keyword):
+    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    cipher = make_cipher_alphabet(keyword)
+    result = ""
+
+    for ch in message.upper():
+        if ch.isalpha():
+            position = alphabet.index(ch)
+            result = result + cipher[position]
+        else:
+            result = result + ch
+
+    return result
+
+
+def decode(message, keyword):
+    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    cipher = make_cipher_alphabet(keyword)
+    result = ""
+
+    for ch in message.upper():
+        if ch.isalpha():
+            position = cipher.index(ch)
+            result = result + alphabet[position]
+        else:
+            result = result + ch
+
+    return result
+
+
+def main():
+    keyword = input("Enter keyword: ")
+    message = input("Enter message: ")
+
+    coded = encode(message, keyword)
+    decoded = decode(coded, keyword)
+
+    print("Encoded message:", coded)
+    print("Decoded message:", decoded)
+
+
+main()
+def locate_letter(board, letter):
+    letter = letter.upper()
+
+    if letter == "Z":
+        letter = "Y"
+
+    for row in range(len(board)):
+        for col in range(len(board[row])):
+            if board[row][col] == letter:
+                return row, col
+
+
+def encrypt(message, board):
+    cipher = ""
+
+    for ch in message.upper():
+        if ch.isalpha():
+            row, col = locate_letter(board, ch)
+            cipher = cipher + str(row) + str(col) + " "
+
+    return cipher.strip()
+
+
+def decrypt(cipher, board):
+    plaintext = ""
+    parts = cipher.split()
+
+    for part in parts:
+        row = int(part[0])
+        col = int(part[1])
+        plaintext = plaintext + board[row][col]
+
+    return plaintext
+
+
+def main():
+    board = [
+        ["A", "B", "C", "D", "E"],
+        ["F", "G", "H", "I", "J"],
+        ["K", "L", "M", "N", "O"],
+        ["P", "Q", "R", "S", "T"],
+        ["U", "V", "W", "X", "Y"]
+    ]
+
+    message = input("Enter message: ")
+
+    coded = encrypt(message, board)
+    decoded = decrypt(coded, board)
+
+    print("Encoded message:", coded)
+    print("Decoded message:", decoded)
+
+
+main()
+python problem1.py
+python problem2.py
+python problem3.py
+python problem4.py
+python problem5.py
+git add .
+git commit -m "Complete supplemental chapter 8"
+git push
